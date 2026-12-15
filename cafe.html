@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>골목 끝 커피</title>
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --card: #fffaf3;
+      --brown: #5a3e2b;
+      --accent: #b07a4f;
+      --text: #3b2a1e;
+      --muted: #8a7462;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--brown);
+      color: #fff;
+      text-align: center;
+      padding: 64px 20px 56px;
+    }
+    header .logo { font-size: 48px; }
+    header h1 { font-size: 2.2rem; letter-spacing: 2px; margin-top: 8px; }
+    header p { color: #e8d6c3; margin-top: 6px; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+    section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(90, 62, 43, 0.08);
+    }
+    h2 {
+      color: var(--brown);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      display: inline-block;
+    }
+    .menu-list { list-style: none; }
+    .menu-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e0cfbd;
+    }
+    .menu-list li:last-child { border-bottom: none; }
+    .menu-name { font-weight: 600; }
+    .menu-desc { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+    .price { color: var(--accent); font-weight: 700; white-space: nowrap; margin-left: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 0; border-bottom: 1px dashed #e0cfbd; }
+    tr:last-child td { border-bottom: none; }
+    td:last-child { text-align: right; font-weight: 600; }
+    .closed { color: #c0533a; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 20px 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">☕</div>
+    <h1>골목 끝 커피</h1>
+    <p>동네 골목 끝, 작은 쉼표 하나</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>소개</h2>
+      <p>
+        골목 끝 커피는 동네 골목 안쪽에 자리한 작은 카페입니다.
+        매일 아침 직접 내린 커피와 손으로 만든 디저트로 이웃의 하루를 시작합니다.
+        잠깐 쉬어 가고 싶을 때, 편하게 들러 주세요.
+      </p>
+    </section>
+
+    <section>
+      <h2>메뉴</h2>
+      <ul class="menu-list">
+        <li>
+          <span class="menu-name">아메리카노<span class="menu-desc">고소하고 깔끔한 하우스 블렌드</span></span>
+          <span class="price">4,000원</span>
+        </li>
+        <li>
+          <span class="menu-name">카페라떼<span class="menu-desc">부드러운 우유와 에스프레소</span></span>
+          <span class="price">4,500원</span>
+        </li>
+        <li>
+          <span class="menu-name">바닐라 라떼<span class="menu-desc">직접 만든 바닐라 시럽으로 달콤하게</span></span>
+          <span class="price">5,000원</span>
+        </li>
+        <li>
+          <span class="menu-name">수제 레몬에이드<span class="menu-desc">생레몬을 짜 넣은 상큼한 한 잔</span></span>
+          <span class="price">5,500원</span>
+        </li>
+        <li>
+          <span class="menu-name">오늘의 케이크<span class="menu-desc">매일 바뀌는 수제 케이크 한 조각</span></span>
+          <span class="price">6,000원</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>영업시간</h2>
+      <table>
+        <tr><td>평일 (화–금)</td><td>08:00 – 21:00</td></tr>
+        <tr><td>주말 (토–일)</td><td>10:00 – 22:00</td></tr>
+        <tr><td>월요일</td><td class="closed">정기 휴무</td></tr>
+      </table>
+    </section>
+  </main>
+
+  <footer>© 골목 끝 커피 · 언제든 편하게 들러 주세요</footer>
+</body>
+</html>
