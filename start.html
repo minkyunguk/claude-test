@@ -1,1 +1,381 @@
-hi
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인</title>
+    <style>
+        :root {
+            --blue: #1e4f8a;
+            --blue-light: #cfe2f7;
+            --bg: #f2f6fb;
+            --card: #ffffff;
+            --text: #1f2a37;
+            --muted: #6b7785;
+            --danger: #c0392b;
+            --ok: #1e8a4f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Malgun Gothic", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            padding: 36px 28px;
+            box-shadow: 0 4px 20px rgba(30, 79, 138, 0.12);
+        }
+
+        h1 {
+            color: var(--blue);
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 14px 0 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d3dce6;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-light);
+        }
+
+        input:disabled {
+            background: #eef2f6;
+            color: var(--muted);
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 10px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button.secondary {
+            background: #fff;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+            margin-top: 10px;
+        }
+
+        button.danger {
+            background: #fff;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            margin-top: 10px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .links a {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .msg {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            min-height: 1.2em;
+            text-align: center;
+        }
+
+        .msg.error {
+            color: var(--danger);
+        }
+
+        .msg.success {
+            color: var(--ok);
+        }
+
+        .info {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 6px;
+        }
+
+        .info p {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .info span {
+            color: var(--muted);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+
+        <!-- 로그인 화면 -->
+        <section id="view-login">
+            <h1>로그인</h1>
+            <p class="sub">아이디와 비밀번호를 입력하세요</p>
+            <form id="form-login">
+                <label for="login-id">아이디</label>
+                <input id="login-id" autocomplete="username" required>
+                <label for="login-pw">비밀번호</label>
+                <input id="login-pw" type="password" autocomplete="current-password" required>
+                <button type="submit">로그인</button>
+            </form>
+            <p class="msg" id="msg-login"></p>
+            <p class="links">계정이 없나요? <a data-go="signup">회원가입</a></p>
+        </section>
+
+        <!-- 회원가입 화면 -->
+        <section id="view-signup" class="hidden">
+            <h1>회원가입</h1>
+            <p class="sub">새 계정을 만들어요</p>
+            <form id="form-signup">
+                <label for="su-id">아이디</label>
+                <input id="su-id" autocomplete="username" required>
+                <p class="hint">영문 소문자와 숫자 4~20자</p>
+                <label for="su-name">이름</label>
+                <input id="su-name" required>
+                <label for="su-email">이메일</label>
+                <input id="su-email" type="email" required>
+                <label for="su-pw">비밀번호</label>
+                <input id="su-pw" type="password" autocomplete="new-password" required>
+                <p class="hint">8자 이상</p>
+                <label for="su-pw2">비밀번호 확인</label>
+                <input id="su-pw2" type="password" autocomplete="new-password" required>
+                <button type="submit">가입하기</button>
+            </form>
+            <p class="msg" id="msg-signup"></p>
+            <p class="links">이미 계정이 있나요? <a data-go="login">로그인</a></p>
+        </section>
+
+        <!-- 로그인 후 화면 -->
+        <section id="view-home" class="hidden">
+            <h1>환영해요!</h1>
+            <p class="sub" id="home-greeting"></p>
+            <div class="info">
+                <p><span>아이디</span><strong id="home-id"></strong></p>
+                <p><span>이름</span><strong id="home-name"></strong></p>
+                <p><span>이메일</span><strong id="home-email"></strong></p>
+            </div>
+            <button data-go="edit">회원정보 수정</button>
+            <button class="secondary" id="btn-logout">로그아웃</button>
+            <button class="danger" id="btn-delete">회원 탈퇴</button>
+        </section>
+
+        <!-- 회원정보 수정 화면 -->
+        <section id="view-edit" class="hidden">
+            <h1>회원정보 수정</h1>
+            <p class="sub">바꿀 내용을 입력하세요</p>
+            <form id="form-edit">
+                <label for="ed-id">아이디</label>
+                <input id="ed-id" disabled>
+                <label for="ed-name">이름</label>
+                <input id="ed-name" required>
+                <label for="ed-email">이메일</label>
+                <input id="ed-email" type="email" required>
+                <label for="ed-pw-new">새 비밀번호</label>
+                <input id="ed-pw-new" type="password" autocomplete="new-password">
+                <p class="hint">바꾸지 않으려면 비워 두세요</p>
+                <label for="ed-pw">현재 비밀번호</label>
+                <input id="ed-pw" type="password" autocomplete="current-password" required>
+                <p class="hint">본인 확인을 위해 필요해요</p>
+                <button type="submit">저장하기</button>
+            </form>
+            <button class="secondary" data-go="home">취소</button>
+            <p class="msg" id="msg-edit"></p>
+        </section>
+
+    </div>
+
+    <script>
+        // 회원 정보는 이 브라우저의 localStorage에만 저장돼요 (연습용).
+        const USERS_KEY = 'users';
+        const SESSION_KEY = 'currentUser';
+
+        const getUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+        const saveUsers = (users) => localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        const currentId = () => sessionStorage.getItem(SESSION_KEY);
+
+        // 비밀번호를 그대로 저장하지 않고 해시값으로 바꿔서 저장해요.
+        async function hash(id, pw) {
+            const data = new TextEncoder().encode(id + ':' + pw);
+            const buf = await crypto.subtle.digest('SHA-256', data);
+            return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function show(view) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('view-' + view).classList.remove('hidden');
+            document.querySelectorAll('.msg').forEach(m => { m.textContent = ''; m.className = 'msg'; });
+            document.querySelectorAll('form').forEach(f => f.reset());
+            if (view === 'home') fillHome();
+            if (view === 'edit') fillEdit();
+        }
+
+        function msg(id, text, type = 'error') {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.className = 'msg ' + type;
+        }
+
+        function fillHome() {
+            const u = getUsers()[currentId()];
+            document.getElementById('home-greeting').textContent = u.name + '님, 로그인되었어요';
+            document.getElementById('home-id').textContent = currentId();
+            document.getElementById('home-name').textContent = u.name;
+            document.getElementById('home-email').textContent = u.email;
+        }
+
+        function fillEdit() {
+            const u = getUsers()[currentId()];
+            document.getElementById('ed-id').value = currentId();
+            document.getElementById('ed-name').value = u.name;
+            document.getElementById('ed-email').value = u.email;
+        }
+
+        // 화면 이동 링크/버튼
+        document.querySelectorAll('[data-go]').forEach(el =>
+            el.addEventListener('click', () => show(el.dataset.go)));
+
+        // 로그인
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('login-id').value.trim();
+            const pw = document.getElementById('login-pw').value;
+            const user = getUsers()[id];
+            if (!user || user.pw !== await hash(id, pw)) {
+                return msg('msg-login', '아이디 또는 비밀번호가 맞지 않아요.');
+            }
+            sessionStorage.setItem(SESSION_KEY, id);
+            show('home');
+        });
+
+        // 회원가입
+        document.getElementById('form-signup').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('su-id').value.trim();
+            const name = document.getElementById('su-name').value.trim();
+            const email = document.getElementById('su-email').value.trim();
+            const pw = document.getElementById('su-pw').value;
+            const pw2 = document.getElementById('su-pw2').value;
+            const users = getUsers();
+
+            if (!/^[a-z0-9]{4,20}$/.test(id)) return msg('msg-signup', '아이디는 영문 소문자와 숫자 4~20자여야 해요.');
+            if (users[id]) return msg('msg-signup', '이미 사용 중인 아이디예요.');
+            if (pw.length < 8) return msg('msg-signup', '비밀번호는 8자 이상이어야 해요.');
+            if (pw !== pw2) return msg('msg-signup', '비밀번호 확인이 일치하지 않아요.');
+
+            users[id] = { name, email, pw: await hash(id, pw) };
+            saveUsers(users);
+            show('login');
+            document.getElementById('login-id').value = id;
+            msg('msg-login', '가입이 완료되었어요. 로그인해 주세요.', 'success');
+        });
+
+        // 회원정보 수정
+        document.getElementById('form-edit').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = currentId();
+            const users = getUsers();
+            const pw = document.getElementById('ed-pw').value;
+            const newPw = document.getElementById('ed-pw-new').value;
+
+            if (users[id].pw !== await hash(id, pw)) return msg('msg-edit', '현재 비밀번호가 맞지 않아요.');
+            if (newPw && newPw.length < 8) return msg('msg-edit', '새 비밀번호는 8자 이상이어야 해요.');
+
+            users[id].name = document.getElementById('ed-name').value.trim();
+            users[id].email = document.getElementById('ed-email').value.trim();
+            if (newPw) users[id].pw = await hash(id, newPw);
+            saveUsers(users);
+            show('home');
+        });
+
+        // 로그아웃
+        document.getElementById('btn-logout').addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            show('login');
+        });
+
+        // 회원 탈퇴
+        document.getElementById('btn-delete').addEventListener('click', () => {
+            if (!confirm('정말 탈퇴할까요? 계정 정보가 모두 삭제돼요.')) return;
+            const users = getUsers();
+            delete users[currentId()];
+            saveUsers(users);
+            sessionStorage.removeItem(SESSION_KEY);
+            show('login');
+            msg('msg-login', '탈퇴가 완료되었어요.', 'success');
+        });
+
+        // 처음 열 때: 이미 로그인 중이면 홈 화면, 아니면 로그인 화면
+        show(currentId() && getUsers()[currentId()] ? 'home' : 'login');
+    </script>
+</body>
+
+</html>
